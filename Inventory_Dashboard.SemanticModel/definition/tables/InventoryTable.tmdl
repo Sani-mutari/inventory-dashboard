@@ -1,0 +1,176 @@
+table InventoryTable
+	lineageTag: c39cb254-de57-4802-b615-62207b704174
+
+	column SKU
+		dataType: string
+		lineageTag: 338b5fe0-1ff4-46da-8bfb-47ce25e03fd6
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 0cdd8394-61c7-46e6-b625-19e9986824d5
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: ae364508-fe4e-4f7c-abb5-e3e0cb8002a5
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier
+		dataType: string
+		lineageTag: 06ef8fe7-0fdc-4d74-b8ed-6dce4bdc1e1c
+		summarizeBy: none
+		sourceColumn: Supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: 307d0766-3e07-416c-a4d7-2849e7db8e63
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opening Stock'
+		dataType: int64
+		formatString: 0
+		lineageTag: 21795fa0-a8f4-4bfb-8090-9b7ca11c73d4
+		summarizeBy: sum
+		sourceColumn: Opening Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Received'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45467113-a36d-43a5-a153-b38e62184323
+		summarizeBy: sum
+		sourceColumn: Stock Received
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6995d2b3-8658-40e1-9f4b-ce666131ba3a
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Adjustment'
+		dataType: int64
+		formatString: 0
+		lineageTag: 97621a8d-6e68-4064-af57-2a2c92a90946
+		summarizeBy: sum
+		sourceColumn: Stock Adjustment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closing Stock'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1058038c-66ef-4123-88dc-6f4585ee4671
+		summarizeBy: sum
+		sourceColumn: Closing Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reorder Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: bc0de604-1ec5-4527-8d44-e088b9b0b56d
+		summarizeBy: sum
+		sourceColumn: Reorder Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Cost (₦)'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5032462-789b-4a86-ada2-a61cb0e7fb1f
+		summarizeBy: sum
+		sourceColumn: Unit Cost (₦)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price (₦)'
+		dataType: int64
+		formatString: 0
+		lineageTag: acfda1e4-2d8c-4fd1-b334-12333f40f881
+		summarizeBy: sum
+		sourceColumn: Selling Price (₦)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Value (₦)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d27c383-973f-429e-90dd-5cef1dd657cc
+		summarizeBy: sum
+		sourceColumn: Stock Value (₦)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Potential Sales Value (₦)'
+		dataType: int64
+		formatString: 0
+		lineageTag: f06cd78b-267c-492b-ab0c-9e3fbac80595
+		summarizeBy: sum
+		sourceColumn: Potential Sales Value (₦)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Stock Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5da989f0-ad6a-4947-8b25-370a77eb7be4
+		summarizeBy: sum
+		sourceColumn: Last Stock Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reorder Status'
+		dataType: string
+		lineageTag: bddb3200-9b35-4adc-a478-ccdc6ad25327
+		summarizeBy: none
+		sourceColumn: Reorder Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count Date' = DATE(1899,12,30) + InventoryTable[Last Stock Count]
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: d3a667cb-7309-4d3f-83c8-d1b1ea91bc73
+
+	column 'Stock Status' = SWITCH(TRUE(), InventoryTable[Closing Stock] <= 0, "Out of Stock", InventoryTable[Closing Stock] <= InventoryTable[Reorder Level], "Low Stock", InventoryTable[Closing Stock] > 3 * InventoryTable[Reorder Level], "Overstock", "Healthy")
+		dataType: string
+		lineageTag: 347f4e1b-79c2-43a4-af42-85dfb7258f6a
+
+	column 'Status Order' = SWITCH(InventoryTable[Stock Status], "Out of Stock", 1, "Low Stock", 2, "Healthy", 3, "Overstock", 4)
+		dataType: int64
+		isHidden
+		lineageTag: 3686c387-dcbe-4ee3-b9d3-94063792aa33
+
+	partition InventoryTable = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\Downloads\Inventory_Management_Practice_Dataset.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "InventoryTable", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"SKU", type text}, {"Product", type text}, {"Category", type text}, {"Supplier", type text}, {"Warehouse", type text}, {"Opening Stock", Int64.Type}, {"Stock Received", Int64.Type}, {"Units Sold", Int64.Type}, {"Stock Adjustment", Int64.Type}, {"Closing Stock", Int64.Type}, {"Reorder Level", Int64.Type}, {"Unit Cost (₦)", Int64.Type}, {"Selling Price (₦)", Int64.Type}, {"Stock Value (₦)", Int64.Type}, {"Potential Sales Value (₦)", Int64.Type}, {"Last Stock Count", Int64.Type}, {"Reorder Status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

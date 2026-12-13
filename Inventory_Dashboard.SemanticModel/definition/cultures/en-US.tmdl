@@ -1,0 +1,242 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "inventorytable.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "InventoryTable",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CATEGORY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "inventorytable.stock_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "InventoryTable",
+			          "ConceptualProperty": "Stock Status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "STOCK STATUS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "inventorytable.supplier": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "InventoryTable",
+			          "ConceptualProperty": "Supplier"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SUPPLIER": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "inventorytable.warehouse": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "InventoryTable",
+			          "ConceptualProperty": "Warehouse"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WAREHOUSE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.closing_stock_qty": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "Closing Stock Qty"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Closing Stock": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.units_sold_qty": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "Units Sold Qty"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Units Sold": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.units_short_of_reorder_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "Units Short of Reorder Level"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Units Short": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.restock_cost_to_reorder_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "Restock Cost to Reorder Level"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Restock Cost (₦)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.days_of_cover_closing": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "Days of Cover (Closing)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days of Cover": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.inventory_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "Inventory Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Value ₦": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dax_house.skus_to_reorder": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dax_House",
+			          "ConceptualProperty": "SKUs to Reorder"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "To Reorder": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

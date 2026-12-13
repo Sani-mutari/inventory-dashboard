@@ -1,0 +1,266 @@
+table Dax_House
+	lineageTag: 3ec29aab-929b-4d30-bbad-e1cfe630e775
+
+	measure 'Opening Stock Qty' = SUM(InventoryTable[Opening Stock])
+		formatString: #,##0
+		displayFolder: 1. Stock Levels
+		lineageTag: 02d1d720-019e-4a19-a244-395762b8bc70
+
+	measure 'Stock Received Qty' = SUM(InventoryTable[Stock Received])
+		formatString: #,##0
+		displayFolder: 1. Stock Levels
+		lineageTag: f261dfb8-3842-41b6-bac8-849585b4e55d
+
+	measure 'Units Sold Qty' = SUM(InventoryTable[Units Sold])
+		formatString: #,##0
+		displayFolder: 1. Stock Levels
+		lineageTag: 004b7ba4-6b4c-4413-8ed5-ae5a78124167
+
+	measure 'Stock Adjustment Qty' = SUM(InventoryTable[Stock Adjustment])
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 1. Stock Levels
+		lineageTag: 8f30d5a2-2af4-42fa-a774-21237a27bc13
+
+	measure 'Closing Stock Qty' = SUM(InventoryTable[Closing Stock])
+		formatString: #,##0
+		displayFolder: 1. Stock Levels
+		lineageTag: 9bcf80fb-a9ac-4ae7-88d3-62ceae07e33a
+
+	measure 'Avg Inventory Qty' = DIVIDE([Opening Stock Qty] + [Closing Stock Qty], 2)
+		formatString: #,##0
+		displayFolder: 1. Stock Levels
+		lineageTag: cb3206c9-44b8-47d5-ae9f-028f3bc172ab
+
+	measure 'Stock Qty Change %' = DIVIDE([Closing Stock Qty] - [Opening Stock Qty], [Opening Stock Qty])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1. Stock Levels
+		lineageTag: 7f814b14-d7ec-43fb-8d4a-3c2abd2f60a8
+
+	measure 'Inventory Value' = SUM(InventoryTable[Stock Value (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: 286c207a-72ae-47c3-8118-cb62b418e309
+
+	measure 'Opening Inventory Value' = SUMX(InventoryTable, InventoryTable[Opening Stock] * InventoryTable[Unit Cost (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: aefa9d90-035f-48ed-b7b0-c71ed115ad81
+
+	measure 'Inventory Value Change %' = DIVIDE([Inventory Value] - [Opening Inventory Value], [Opening Inventory Value])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Value & Margin
+		lineageTag: 88ee636e-4bd2-4a77-ad6a-faebaa396667
+
+	measure 'Potential Sales Value' = SUM(InventoryTable[Potential Sales Value (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: 2147a5a0-ff4a-4619-8c39-a407d517cde9
+
+	measure 'Potential Gross Margin' = [Potential Sales Value] - [Inventory Value]
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: a1a12663-68a4-4e90-8dd5-0b7840445881
+
+	measure 'Potential Margin %' = DIVIDE([Potential Gross Margin], [Potential Sales Value])
+		formatString: 0.0%
+		displayFolder: 2. Value & Margin
+		lineageTag: da05072a-c44b-41c2-ae79-81cd1f849a62
+
+	measure 'Sales Revenue' = SUMX(InventoryTable, InventoryTable[Units Sold] * InventoryTable[Selling Price (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: 5e0bf445-9e8c-4b2d-a5cc-bb524105c67f
+
+	measure COGS = SUMX(InventoryTable, InventoryTable[Units Sold] * InventoryTable[Unit Cost (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: f8dd0dc3-4e83-4cd5-8065-f29a2e728b7c
+
+	measure 'Gross Profit' = [Sales Revenue] - [COGS]
+		formatString: "₦"#,##0
+		displayFolder: 2. Value & Margin
+		lineageTag: f3b026fe-c629-4337-bc93-4d0c5702f16d
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Sales Revenue])
+		formatString: 0.0%
+		displayFolder: 2. Value & Margin
+		lineageTag: 73c68b1b-7771-4810-9c33-073a8e28ef82
+
+	measure 'SKU Count' = DISTINCTCOUNT(InventoryTable[SKU])
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: 5e56e2b0-bda0-4270-9f32-afba972ba615
+
+	measure 'Out of Stock SKUs' = CALCULATE([SKU Count], KEEPFILTERS(InventoryTable[Closing Stock] <= 0))
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: fbd74c64-0d5b-443c-b24b-17feec00323b
+
+	measure 'Low Stock SKUs' = CALCULATE([SKU Count], KEEPFILTERS(InventoryTable[Stock Status] = "Low Stock"))
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: 3366a63b-68f8-46f5-8128-0a406ef6d8cf
+
+	measure 'SKUs to Reorder' = CALCULATE([SKU Count], FILTER(InventoryTable, InventoryTable[Closing Stock] <= InventoryTable[Reorder Level]))
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: 1664f975-eb78-41a1-8768-c2bb1fa37c4a
+
+	measure 'Overstock SKUs' = CALCULATE([SKU Count], KEEPFILTERS(InventoryTable[Stock Status] = "Overstock"))
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: 14f26d87-411d-4278-b95b-84b0f4d35e01
+
+	measure 'Healthy SKUs' = CALCULATE([SKU Count], KEEPFILTERS(InventoryTable[Stock Status] = "Healthy"))
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: a3a29cbc-4347-4174-813c-1fe294f288e8
+
+	measure '% SKUs to Reorder' = DIVIDE([SKUs to Reorder], [SKU Count])
+		formatString: 0.0%
+		displayFolder: 3. Stock Health
+		lineageTag: 52286e1f-66bc-4f8d-b2d6-352a9b87719c
+
+	measure 'Stock-Out Rate %' = DIVIDE([Out of Stock SKUs], [SKU Count])
+		formatString: 0.0%
+		displayFolder: 3. Stock Health
+		lineageTag: 01aad23f-1ef2-4e75-840b-6fbfcf32b6d2
+
+	measure 'Units Short of Reorder Level' = SUMX(InventoryTable, MAX(0, InventoryTable[Reorder Level] - InventoryTable[Closing Stock]))
+		formatString: #,##0
+		displayFolder: 3. Stock Health
+		lineageTag: e31d889b-d9db-4666-ae85-3ccf9a44a164
+
+	measure 'Restock Cost to Reorder Level' = SUMX(InventoryTable, MAX(0, InventoryTable[Reorder Level] - InventoryTable[Closing Stock]) * InventoryTable[Unit Cost (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 3. Stock Health
+		lineageTag: a6f40898-4b35-4d86-aabe-b4150baf47e6
+
+	measure 'Excess Stock Value' = SUMX(FILTER(InventoryTable, InventoryTable[Stock Status] = "Overstock"), (InventoryTable[Closing Stock] - 3 * InventoryTable[Reorder Level]) * InventoryTable[Unit Cost (₦)])
+		formatString: "₦"#,##0
+		displayFolder: 3. Stock Health
+		lineageTag: 69bdb52c-37ff-47e4-8487-28d3d33cdaa5
+
+	measure 'Inventory Turnover' = DIVIDE([Units Sold Qty], [Avg Inventory Qty])
+		formatString: 0.00"x"
+		displayFolder: 4. Turnover
+		lineageTag: 11b9d205-40bd-40a8-96ce-d4bb5d54a07a
+
+	measure 'Sell-Through %' = DIVIDE([Units Sold Qty], [Opening Stock Qty] + [Stock Received Qty])
+		formatString: 0.0%
+		displayFolder: 4. Turnover
+		lineageTag: 247c0b7b-f4db-4568-a176-f451a05ada87
+
+	measure 'Period Days' = 30
+		formatString: 0
+		displayFolder: 4. Turnover
+		lineageTag: 214b1d8f-26fe-49ef-b5b5-408406a3a4d4
+
+	measure 'Days of Inventory' = DIVIDE([Avg Inventory Qty], [Units Sold Qty]) * [Period Days]
+		formatString: 0.0" days"
+		displayFolder: 4. Turnover
+		lineageTag: 8e18fe78-eb59-4216-a780-b417bc077782
+
+	measure 'Days of Cover (Closing)' = DIVIDE([Closing Stock Qty], DIVIDE([Units Sold Qty], [Period Days]))
+		formatString: 0.0" days"
+		displayFolder: 4. Turnover
+		lineageTag: fa530a84-ca4c-49ea-956d-b653d70e3df9
+
+	measure 'Slow-Moving SKUs' = CALCULATE([SKU Count], FILTER(InventoryTable, DIVIDE(InventoryTable[Units Sold], InventoryTable[Opening Stock] + InventoryTable[Stock Received]) < 0.25))
+		formatString: #,##0
+		displayFolder: 4. Turnover
+		lineageTag: 4a7777c8-979d-483d-943f-8262df0e61b6
+
+	measure 'Fast-Moving SKUs' = CALCULATE([SKU Count], FILTER(InventoryTable, DIVIDE(InventoryTable[Units Sold], InventoryTable[Opening Stock] + InventoryTable[Stock Received]) >= 0.75))
+		formatString: #,##0
+		displayFolder: 4. Turnover
+		lineageTag: 44dec9af-ba95-4e02-8d9e-41200c4ff4b4
+
+	measure 'Product Rank (Units Sold)' = IF(HASONEVALUE(InventoryTable[Product]), RANKX(ALLSELECTED(InventoryTable[Product]), [Units Sold Qty], , DESC, Dense))
+		formatString: 0
+		displayFolder: 5. Ranking
+		lineageTag: e59be575-14b2-400c-9562-5fee596525fe
+
+	measure 'Product Rank (Value)' = IF(HASONEVALUE(InventoryTable[Product]), RANKX(ALLSELECTED(InventoryTable[Product]), [Inventory Value], , DESC, Dense))
+		formatString: 0
+		displayFolder: 5. Ranking
+		lineageTag: 7ffbc22f-0dff-4b96-9dc0-7d6d073c28bb
+
+	measure 'Top Seller' =
+			VAR t = TOPN(1, VALUES(InventoryTable[Product]), [Units Sold Qty], DESC)
+			RETURN CONCATENATEX(t, InventoryTable[Product], ", ")
+		displayFolder: 5. Ranking
+		lineageTag: 70091b91-b210-42eb-abdb-609eb5b11410
+
+	measure 'Slowest Mover' =
+			VAR t = TOPN(1, FILTER(VALUES(InventoryTable[Product]), [Sell-Through %] <> BLANK()), [Sell-Through %], ASC)
+			RETURN CONCATENATEX(t, InventoryTable[Product], ", ")
+		displayFolder: 5. Ranking
+		lineageTag: d80e7806-2b72-459d-a6cf-ef8955461f6b
+
+	measure 'Report Title' = "Inventory Command Centre"
+		displayFolder: 6. Labels
+		lineageTag: 62a97974-9d43-40c4-acab-a898dbf957b9
+
+	measure 'Report Subtitle' =
+			VAR d1 = MIN(InventoryTable[Count Date])
+			VAR d2 = MAX(InventoryTable[Count Date])
+			RETURN FORMAT([SKU Count], "#,0") & " SKUs  •  " & DISTINCTCOUNT(InventoryTable[Warehouse]) & " warehouses  •  Stock counts " & FORMAT(d1, "d mmm") & " – " & FORMAT(d2, "d mmm yyyy")
+		displayFolder: 6. Labels
+		lineageTag: 55adc0af-918d-40d7-b19b-4edddbb26112
+
+	measure 'Lbl Inventory Value' =
+			VAR c = [Inventory Value Change %]
+			RETURN IF(c >= 0, "▲ ", "▼ ") & FORMAT(ABS(c), "0.0%") & " vs opening stock value (₦" & FORMAT([Opening Inventory Value] / 1e6, "#,0.0") & "m)"
+		displayFolder: 6. Labels
+		lineageTag: 31fea77c-c24a-4e9a-8b01-aac5faa54814
+
+	measure 'Lbl Closing Stock' =
+			VAR c = [Stock Qty Change %]
+			RETURN IF(c >= 0, "▲ ", "▼ ") & FORMAT(ABS(c), "0.0%") & " vs opening " & FORMAT([Opening Stock Qty], "#,0") & " units"
+		displayFolder: 6. Labels
+		lineageTag: 6a9083b2-9819-400e-b159-96d0019f770d
+
+	measure 'Lbl Reorder' = FORMAT([% SKUs to Reorder], "0.0%") & " of SKUs need reordering"
+		displayFolder: 6. Labels
+		lineageTag: 88d6cd5e-f31f-4fe0-bde3-52f478ded49f
+
+	measure 'Lbl Out of Stock' = "₦" & FORMAT([Restock Cost to Reorder Level] / 1e6, "#,0.0") & "m to restock to reorder level"
+		displayFolder: 6. Labels
+		lineageTag: 1b5755d9-96e3-4b8f-8b7a-9189bd84a9af
+
+	measure 'Lbl Turnover' = FORMAT([Sell-Through %], "0.0%") & " sell-through • " & FORMAT([Days of Inventory], "0") & " days on hand"
+		displayFolder: 6. Labels
+		lineageTag: d9353b77-32e3-4699-9252-c8f5de056e7e
+
+	measure 'Lbl Sales' = "Gross margin " & FORMAT([Gross Margin %], "0.0%") & " on ₦" & FORMAT([Sales Revenue] / 1e6, "#,0.0") & "m sales"
+		displayFolder: 6. Labels
+		lineageTag: cd021d25-2c04-4f1c-947f-ccd89e4a8b21
+
+	measure 'Stock Status Color' =
+			SWITCH(
+			    SELECTEDVALUE(InventoryTable[Stock Status]),
+			    "Out of Stock", "#DC2626",
+			    "Low Stock", "#F59E0B",
+			    "Overstock", "#6366F1",
+			    "Healthy", "#10B981",
+			    SWITCH(
+			        TRUE(),
+			        [Out of Stock SKUs] > 0, "#DC2626",
+			        [SKUs to Reorder] > 0, "#F59E0B",
+			        "#10B981"
+			    )
+			)
+		displayFolder: 6. Labels
+		lineageTag: 2900762d-e9ee-44f4-8def-4e26fc9e8c48
+
+	column Column
+		isHidden
+		lineageTag: c6ee101f-8435-4fa0-8bff-18e4b00f4517
+		isNameInferred
+		sourceColumn: [Column]
+
+	partition Dax_House = calculated
+		mode: import
+		source = ROW("Column", BLANK())
+
